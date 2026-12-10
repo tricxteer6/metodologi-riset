@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kreasi — Ruang Kerja Digital & Manajemen Proyek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- LOGIN VIEW (Sesuai Halaman 1 & 7 PROJECT MPPL.pdf) -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-shell">
+      <div class="login-brand">
+        <div class="brand-logo">k</div>
+        <div class="brand-text">
+          <span class="brand-name">kreasi</span>
+          <span class="brand-sub">RUANG KERJA DIGITAL</span>
+        </div>
+      </div>
+
+      <div class="login-grid">
+        <div class="login-hero">
+          <div class="login-eyebrow">SELAMAT DATANG DI KREASI</div>
+          <h1 class="login-hero-title">Kerja lebih ringan.<br />Progres lebih berarti.</h1>
+          <p class="login-hero-desc">
+            Satu ruang untuk menyatukan proyek, tugas, dan ritme kerja seluruh tim.
+          </p>
+          <div class="login-preview-card">
+            <div class="login-preview-badge">Ruang untuk progres yang baik</div>
+            <div class="login-preview-hours"><strong>32</strong> dari 40 jam minggu ini · <span class="badge badge-green">Seimbang</span></div>
+            <ul class="login-pillars">
+              <li>Tugas tertata. Tim lebih nyaman.</li>
+              <li>Sederhana untuk karyawan. Jelas untuk manajemen.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="login-card">
+          <h2 class="login-title">Senang bertemu lagi.</h2>
+          <p class="login-sub">Masuk untuk melanjutkan langkah baikmu hari ini.</p>
+
+          <div class="role-toggle-group">
+            <button type="button" class="role-toggle-btn" id="tabLoginEmployee" onclick="setLoginRole('employee')">Karyawan</button>
+            <button type="button" class="role-toggle-btn active" id="tabLoginManager" onclick="setLoginRole('manager')">Manajemen</button>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+            <div class="form-group">
+              <label class="form-label" id="loginAccountLabel" for="loginEmail">Akun manajemen</label>
+              <span class="field-hint">Alamat surel perusahaan</span>
+              <input type="text" id="loginEmail" class="form-control" value="nadia.rahma@kreasidigital.co.id" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">Kata sandi</label>
+              <input type="password" id="loginPassword" class="form-control" value="123456" required />
+            </div>
+
+            <div class="login-access-note" id="loginAccessNote">Akses: Manajemen proyek</div>
+            <div class="login-error hidden" id="loginError"></div>
+
+            <button type="submit" class="btn-dark-blue" style="width:100%;justify-content:center;padding:12px 18px;" id="loginSubmitBtn">
+              Masuk ke ruang kerja →
+            </button>
+          </form>
+
+          <div class="login-footer-box">
+            <div><span class="badge badge-blue">Mode prototipe</span> Akun contoh sudah terisi. Pilih peran, lalu tekan Masuk untuk menjelajah.</div>
+            <div style="margin-top:8px;">Butuh akses? Hubungi admin perusahaan. <strong>admin@kreasidigital.co.id</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-copyright">
+        <span>PT Kreasi Digital · Bersama, selangkah lebih baik.</span>
+        <span>© 2026 PT Kreasi Digital</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-logo">k</div>
+          <div class="brand-text">
+            <span class="brand-name">kreasi</span>
+            <span class="brand-sub">RUANG KERJA DIGITAL</span>
+          </div>
+        </div>
+        <div class="sidebar-divider"></div>
+
+        <div class="workspace-box">
+          <span class="sidebar-label" id="workspaceRoleLabel">RUANG KERJA</span>
+          <div class="workspace-selector" id="workspaceSwitcher" title="Klik untuk beralih peran Manajemen / Karyawan">
+            <span id="workspaceName">Manajemen Proyek</span>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+
+        <div class="menu-section">
+          <span class="sidebar-label">MENU UTAMA</span>
+          <nav class="nav-list" id="sidebarNav"></nav>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="promo-card" id="sidebarQuoteCard">
+          <p class="promo-title" id="quoteTitle">Ruang untuk kolaborasi.</p>
+          <p class="promo-desc" id="quoteDesc">Tim selaras, proyek tuntas.</p>
+          <a href="#" class="promo-link" id="quoteAction" onclick="event.preventDefault();showToast('Pusat bantuan PT Kreasi Digital');">Pusat bantuan ↗</a>
+        </div>
+
+        <div class="user-profile">
+          <div class="user-info">
+            <span class="user-name" id="currentUserName">Nadia Rahma</span>
+            <span class="user-role" id="currentUserRole">Manajer proyek</span>
+          </div>
+          <button class="btn-logout" id="switchRoleBtn" title="Keluar ke halaman masuk">Keluar</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <div class="breadcrumb">
+              <span>Ruang kerja</span>
+              <span class="sep">/</span>
+              <span class="current" id="breadcrumbCurrent">Dasbor</span>
+            </div>
+            <div class="topbar-date" id="topbarDateSub">Sen, 30 Nov 2026</div>
+          </div>
+        </div>
+
+        <div class="topbar-right" id="topbarActions">
+          <div class="search-box" id="globalSearchWrapper">
+            <svg class="icon-sm text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="globalSearchInput" placeholder="Cari proyek, tugas, atau anggota..." />
+          </div>
+          <button class="lang-btn" id="langBtn">ID <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+          <button class="notif-btn" id="notifBtn" title="Notifikasi & Aktivitas">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+          <span class="employee-date-label hidden" id="employeeDateLabel">Senin, 30 November 2026</span>
+          <button class="btn-outline-pill hidden" id="myProfileTopBtn">Profil saya</button>
+        </div>
+      </header>
+
+      <main class="content-area" id="appContent"></main>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h3 id="modalTitle">Judul Modal</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
